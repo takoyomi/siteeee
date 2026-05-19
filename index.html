@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clay & Co. — Авторская керамика ручной работы</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@100;400;500;600;700;800&family=Kalam:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container header__wrapper">
+            <div class="logo">Clay & Co</div>
+            <nav class="menu">
+                <a href="#about" class="menu__link">Философия</a>
+                <a href="#gallery" class="menu__link">Коллекции</a>
+                <a href="#contact" class="menu__link">Заказать</a>
+            </nav>
+        </div>
+    </header>
+
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="about__content">
+                <h1>Несовершенство как искусство</h1>
+                <p>Каждое изделие нашей мастерской хранит тепло рук мастера, уникальный рельеф дикой глины и неповторимые потеки глазури. Создайте эстетику уюта в повседневных ритуалах.</p>
+                <a href="#gallery" class="btn">Перейти к коллекции</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="gallery-section">
+        <div class="container">
+            <h2>Галерея изделий</h2>
+            
+            <div class="slider-wrapper">
+                
+                <button class="slider-btn prev" aria-label="Назад">‹</button>
+
+                <div class="slider-container">
+                    <div class="slider">
+                        <img src="slide2.jpg" alt="Изделие 2" class="slide active zoom-effect">
+                        <img src="slide1.jpg" alt="Изделие 1" class="slide zoom-effect">
+                        <img src="slide3.jpg" alt="Изделие 3" class="slide zoom-effect">
+                        <img src="slide4.jpg" alt="Изделие 4" class="slide zoom-effect">
+                    </div>
+                </div>
+
+                <button class="slider-btn next" aria-label="Вперед">›</button>
+                
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2>Индивидуальный заказ</h2>
+            <p class="form-subtitle">Оставьте заявку, и мы поможем подобрать или создать посуду по вашему эскизу.</p>
+            
+            <form id="feedback-form" class="form" novalidate>
+                <div class="form-group">
+                    <label for="username">Ваше имя:</label>
+                    <input type="text" id="username" name="username" placeholder="Алексей">
+                    <span class="error-msg" id="name-error"></span>
+                </div>
+                <div class="form-group">
+                    <label for="userphone">Номер телефона:</label>
+                    <input type="tel" id="userphone" name="userphone" placeholder="+7 (999) 999-99-99">
+                    <span class="error-msg" id="phone-error"></span>
+                </div>
+                <button type="submit" class="btn-submit">Отправить заявку</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container footer__wrapper">
+            <p>&copy; 2026 Clay & Co. Студия локальной керамики</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
