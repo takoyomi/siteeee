@@ -1,4 +1,4 @@
-/* Базовое сброосы и общие фоны из Figma */
+/* Базовые сбросы и общие фоны из Figma */
 * {
     box-sizing: border-box;
     margin: 0;
@@ -13,12 +13,13 @@ body {
     background: url('bgdp.jpg') repeat-y; /* Главный фон проекта Desktop - 1 */
     background-size: 1440px auto;
     background-position: top center;
-    overflow-x: hidden;
+    overflow-x: hidden; /* Полностью убирает баг с горизонтальным скроллом */
 }
 
 /* Ограничительный контейнер 1140px по ТЗ */
 .container {
-    width: 1140px;
+    width: 100%;
+    max-width: 1140px;
     margin: 0 auto;
     padding: 0 15px;
 }
@@ -26,39 +27,42 @@ body {
 /* --- 1. ШАПКА (Rectangle 5 + Лого + Меню) --- */
 .header {
     background: #A3A380;
-    height: 75px;
+    min-height: 75px;
     width: 100%;
     position: fixed; /* Фиксируем на одном месте при прокрутке */
     top: 0;
     left: 0;
     z-index: 1000;
+    display: flex;
+    align-items: center;
 }
 
 .header__wrapper {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    height: 100%;
+    width: 100%;
+    flex-wrap: wrap; /* Разрешаем перенос на мобильных */
+    padding-top: 10px;
+    padding-bottom: 10px;
 }
 
 /* Логотип Clay & Co */
 .logo {
-    width: 309px;
-    height: 41px;
     font-family: 'Kalam', cursive;
     font-style: normal;
     font-weight: 700;
     font-size: 26px;
     line-height: 41px;
-    text-align: center;
     color: #EFEBCE;
+    text-align: center;
 }
 
 /* Меню Философия Коллекции Заказать */
 .menu {
     display: flex;
     justify-content: flex-end;
-    width: 731px;
+    gap: 10px;
 }
 
 .menu__link {
@@ -70,9 +74,10 @@ body {
     text-align: center;
     color: #EFEBCE;
     text-decoration: none;
-    padding: 4px 20px;
+    padding: 4px 15px;
     border-radius: 4px;
     transition: all 0.3s ease;
+    white-space: nowrap;
 }
 
 /* Класс для Скрипта 3: Подсветка меню при наведении курсора */
@@ -83,40 +88,51 @@ body {
 
 /* --- 2. ОПИСАТЕЛЬНЫЙ БЛОК (Rectangle 7) --- */
 .about-section {
-    padding: 155px 0 80px 0; /* Отступ сверху равен высоте шапки + запас */
+    padding: 120px 0 60px 0; /* Отступ сверху равен высоте фиксированной шапки */
 }
 
 .about-section .container {
-    background: linear-gradient(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.05)), url('bg.jpg');
+    background: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1)), url('bg.jpg');
     background-size: cover;
     background-position: center;
-    height: 600px; /* Фиксированная высота баннера */
+    min-height: 600px; /* Фиксированная высота баннера */
     border-radius: 154px; /* Закругления баннера из Figma */
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     text-align: center;
+    padding: 40px 20px;
+}
+
+.about__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
 }
 
 .about__content h1 {
-    width: 790px;
+    max-width: 790px;
+    width: 100%;
     font-family: 'Geologica', sans-serif;
     font-style: normal;
     font-weight: 700;
     font-size: 40px;
-    line-height: 50px;
+    line-height: 1.2;
     color: #CECCC1;
     margin-bottom: 20px;
 }
 
 .about__content p {
-    width: 899px;
+    max-width: 899px;
+    width: 100%;
     font-family: 'Geologica', sans-serif;
     font-style: italic;
     font-weight: 100;
     font-size: 24px;
-    line-height: 30px;
+    line-height: 1.3;
     letter-spacing: 0.04em;
     color: #E6D7D7;
     margin-bottom: 35px;
@@ -127,7 +143,8 @@ body {
     display: inline-flex;
     justify-content: center;
     align-items: center;
-    width: 345px;
+    width: 100%;
+    max-width: 345px;
     height: 49px;
     background: #A3A380;
     border-radius: 96px;
@@ -154,7 +171,8 @@ body {
 
 /* Заголовок Галерея изделий */
 .gallery-section h2 {
-    width: 450px;
+    max-width: 450px;
+    width: 100%;
     margin: 0 auto 35px auto;
     font-family: 'Geologica', sans-serif;
     font-style: normal;
@@ -173,12 +191,14 @@ body {
     gap: 40px; /* Дистанция между круглыми кнопками и фото */
     max-width: 800px;
     margin: 0 auto;
+    width: 100%;
 }
 
 /* Окно отображения фото (Rectangle 10) */
 .slider-container {
     position: relative;
     width: 520px;  
+    max-width: 100%;
     height: 595px; 
     border-radius: 38px;
     overflow: hidden;
@@ -262,31 +282,36 @@ body {
 
 /* Подзаголовок формы */
 .form-subtitle {
-    width: 993px;
+    max-width: 993px;
+    width: 100%;
     margin: 0 auto 30px auto;
     font-family: 'Geologica', sans-serif;
     font-style: italic;
     font-weight: 500;
     font-size: 16px;
-    line-height: 20px;
+    line-height: 1.3;
     color: #E6D7D7;
 }
 
 /* Подложка-планшет формы (Rectangle 12) */
 .form {
     width: 520px;
-    height: 493px;
+    max-width: 100%;
+    min-height: 493px;
     margin: 0 auto;
     background: #D9D9D9;
     box-shadow: 8px 8px 4px rgba(0, 0, 0, 0.25);
     border-radius: 42px;
     padding: 45px 32px;
     text-align: left;
+    display: flex;
+    flex-direction: column;
 }
 
 .form-group {
     margin-bottom: 25px;
     position: relative;
+    width: 100%;
 }
 
 /* Ваше имя / Номер телефона (Текст-метки) */
@@ -304,7 +329,8 @@ body {
 
 /* Сами поля ввода (Rectangle 13 и Rectangle 14) */
 .form-group input {
-    width: 457px;
+    width: 100%;
+    max-width: 457px;
     height: 51px;
     background: #FFFFFF;
     border: 1px solid transparent;
@@ -340,7 +366,8 @@ body {
 /* Кнопка Отправить заявку (Rectangle 15) */
 .btn-submit {
     display: block;
-    width: 345px;
+    width: 100%;
+    max-width: 345px;
     height: 49px;
     background: #A3A380;
     border-radius: 96px;
@@ -364,10 +391,11 @@ body {
 /* --- 5. ПОДВАЛ (Rectangle 6) --- */
 .footer {
     background: #EFEBCE;
-    height: 100px;
+    min-height: 100px;
     display: flex;
     align-items: center;
     justify-content: center;
+    padding: 20px;
 }
 
 .footer__wrapper p {
@@ -375,20 +403,134 @@ body {
     font-style: normal;
     font-weight: 700;
     font-size: 20px;
-    line-height: 32px;
+    line-height: 1.4;
     text-align: center;
     color: #BB8588;
 }
 
-/* --- АДАПТИВНОСТЬ ПОД ЭКРАНЫ --- */
-@media (max-width: 1160px) {
-    .container { width: 100%; padding: 0 20px; }
-    .about-section .container { height: auto; padding: 40px 20px; border-radius: 40px; }
-    .about__content h1, .about__content p, .form-subtitle { width: 100%; font-size: 90%; line-height: 1.3; }
-    .slider-wrapper { gap: 15px; }
-    .slider-container { width: 100%; max-width: 420px; height: 480px; }
-    .slider-btn { width: 50px; height: 50px; font-size: 22px; line-height: 46px; }
-    .form { width: 100%; height: auto; padding: 30px 20px; border-radius: 24px; }
-    .form-group input { width: 100%; }
-    .btn-submit { width: 100%; }
+
+@media (max-width: 991px) {
+    /* Корректируем общую обертку слайдера, чтобы стрелки встали поверх фото */
+    .slider-wrapper {
+        max-width: 520px;
+    }
+    
+    /* Перемещаем стрелки поверх изображения, чтобы они не выдавливали слайдер */
+    .slider-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 55px;
+        height: 55px;
+        line-height: 50px;
+        font-size: 26px;
+        background: rgba(0, 0, 0, 0.6); /* Чуть темнее для лучшей читаемости на фото */
+    }
+    
+    .slider-btn.prev {
+        left: 15px;
+        z-index: 10;
+    }
+    
+    .slider-btn.next {
+        right: 15px;
+        z-index: 10;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Мобильная шапка: элементы выстраиваются по центру друг под другом */
+    .header__wrapper {
+        flex-direction: column;
+        gap: 8px;
+        justify-content: center;
+    }
+    
+    .menu {
+        justify-content: center;
+        width: 100%;
+        flex-wrap: wrap;
+    }
+    
+    .menu__link {
+        font-size: 16px;
+        line-height: 24px;
+        padding: 4px 10px;
+    }
+    
+    /* Главный баннер подстраивается под экраны телефонов */
+    .about-section {
+        padding-top: 140px; /* Увеличиваем отступ, так как двухстрочная шапка стала выше */
+    }
+    
+    .about-section .container {
+        border-radius: 40px; /* Уменьшаем огромный радиус скругления из Figma на мобильных */
+        min-height: auto;
+        padding: 50px 20px;
+    }
+    
+    .about__content h1 {
+        font-size: 28px;
+        line-height: 1.2;
+    }
+    
+    .about__content p {
+        font-size: 18px;
+        line-height: 1.4;
+    }
+
+    /* Слайдер адаптируем по высоте, чтобы картинки не вытягивались */
+    .slider-container {
+        height: 420px;
+        border-radius: 24px;
+    }
+    
+    /* Карточка формы обратной связи */
+    .form {
+        padding: 30px 20px;
+        border-radius: 28px;
+    }
+    
+    .form-group label {
+        font-size: 18px;
+    }
+    
+    .contact-section h2 {
+        font-size: 28px;
+    }
+}
+
+@media (max-width: 480px) {
+    /* Тонкая настройка для самых маленьких экранов смартфонов */
+    .about-section {
+        padding-top: 150px;
+    }
+    
+    .about__content h1 {
+        font-size: 24px;
+    }
+    
+    .about__content p {
+        font-size: 16px;
+    }
+    
+    .slider-container {
+        height: 340px; /* На совсем крошечных экранах пропорционально уменьшаем высоту окна галереи */
+        border-radius: 16px;
+    }
+
+    .slider-btn {
+        width: 45px;
+        height: 45px;
+        line-height: 40px;
+        font-size: 22px;
+    }
+    
+    .form {
+        padding: 25px 15px;
+    }
+    
+    .footer__wrapper p {
+        font-size: 16px;
+    }
 }
